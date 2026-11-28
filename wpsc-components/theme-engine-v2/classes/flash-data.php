@@ -58,7 +58,8 @@ final class WPSC_Flash_Data {
 	}
 
 	private function get_cookie() {
-		$this->data = isset( $_COOKIE[ WPSC_FLASH_DATA_COOKIE_NAME ] ) ? unserialize( stripslashes( $_COOKIE[ WPSC_FLASH_DATA_COOKIE_NAME ] ) ) : array();
+		$raw        = isset( $_COOKIE[ WPSC_FLASH_DATA_COOKIE_NAME ] ) ? unserialize( stripslashes( $_COOKIE[ WPSC_FLASH_DATA_COOKIE_NAME ] ), array( 'allowed_classes' => false ) ) : array();
+		$this->data = is_array( $raw ) ? $raw : array();
 		return $this->data;
 	}
 
